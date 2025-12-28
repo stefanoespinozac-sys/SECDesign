@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StefanoEC - Diseño para Redes Sociales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f8f9fa; color: #333; }
+        .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .hero { background: linear-gradient(135deg, #6a11cb, #2575fc); color: white; padding: 150px 0; text-align: center; }
+        .hero img { max-width: 300px; }
+        .section { padding: 80px 0; }
+        .price-card { border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; overflow: hidden; }
+        .price-card:hover { transform: translateY(-10px); }
+        .price-card .card-header { background: linear-gradient(135deg, #6a11cb, #2575fc); color: white; padding: 30px; }
+        .price-card.popular { border: 3px solid #2575fc; }
+        .badge-cart { cursor: pointer; }
+        .cart-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+        .footer { background: #333; color: white; padding: 40px 0; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación con icono de carrito -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">StefanoEC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#precios">Precios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item ms-3">
+                        <a class="nav-link badge-cart position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <img src="data:image/png;base64,[TU LOGO EN BASE64 AQUÍ]" alt="Logo StefanoEC" class="mb-4">
+            <h1>Diseño Profesional para Redes Sociales</h1>
+            <p class="lead">Creaciones impactantes para Instagram, TikTok y YouTube</p>
+            <a href="#precios" class="btn btn-light btn-lg mt-3">Ver Precios</a>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Mis Servicios</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4 bg-white rounded shadow">
+                        <i class="fab fa-instagram fa-3x text-primary mb-3"></i>
+                        <h4>Instagram</h4>
+                        <p>Posts, Stories, Reels, carruseles y feed coherente</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4 bg-white rounded shadow">
+                        <i class="fab fa-tiktok fa-3x text-dark mb-3"></i>
+                        <h4>TikTok</h4>
+                        <p>Thumbnails, overlays y gráficos para videos virales</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center p-4 bg-white rounded shadow">
+                        <i class="fab fa-youtube fa-3x text-danger mb-3"></i>
+                        <h4>YouTube</h4>
+                        <p>Banners, thumbnails y end screens profesionales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precios y Paquetes -->
+    <section id="precios" class="section">
+        <div class="container">
+            <h2 class="text-center mb-5">Paquetes de Servicios</h2>
+            <div class="row justify-content-center">
+                <!-- Paquete Básico -->
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card text-center">
+                        <div class="card-header">
+                            <h3>Básico</h3>
+                            <h2 class="display-4">$99</h2>
+                            <p>Ideal para empezar</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>5 Posts para Instagram</li>
+                                <li>2 Thumbnails de YouTube</li>
+                                <li>1 Revisión</li>
+                                <li>Entrega en 5 días</li>
+                            </ul>
+                            <button class="btn btn-outline-primary btn-lg mt-4 add-to-cart" data-name="Paquete Básico" data-price="99">Añadir al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete Popular -->
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card popular text-center">
+                        <div class="card-header">
+                            <span class="badge bg-light text-dark position-absolute top-0 start-50 translate-middle-x mt-2">MÁS POPULAR</span>
+                            <h3>Estándar</h3>
+                            <h2 class="display-4">$199</h2>
+                            <p>Perfecto para crecer</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>15 Posts + 5 Stories</li>
+                                <li>5 Thumbnails de YouTube</li>
+                                <li>3 Thumbnails de TikTok</li>
+                                <li>2 Revisiones</li>
+                                <li>Entrega en 7 días</li>
+                                <li>Archivos fuente</li>
+                            </ul>
+                            <button class="btn btn-primary btn-lg mt-4 add-to-cart" data-name="Paquete Estándar" data-price="199">Añadir al carrito</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete Premium -->
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card text-center">
+                        <div class="card-header">
+                            <h3>Premium</h3>
+                            <h2 class="display-4">$349</h2>
+                            <p>Para marcas serias</p>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>30 Posts + 10 Stories + 5 Reels</li>
+                                <li>10 Thumbnails de YouTube</li>
+                                <li>10 Gráficos para TikTok</li>
+                                <li>Revisiones ilimitadas</li>
+                                <li>Entrega express (3-5 días)</li>
+                                <li>Archivos fuente + Guía de marca</li>
+                            </ul>
+                            <button class="btn btn-outline-primary btn-lg mt-4 add-to-cart" data-name="Paquete Premium" data-price="349">Añadir al carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portafolio (mantenido igual) -->
+    <section id="portafolio" class="section bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Portafolio</h2>
+            <div class="row">
+                <!-- Puedes mantener o actualizar tus imágenes reales aquí -->
+                <div class="col-md-4 mb-4"><img src="https://cdn.kwork.com/pics/t3/63/40697076-67ff9a6fbb80b.jpg" alt="Ejemplo" class="img-fluid rounded shadow"></div>
+                <div class="col-md-4 mb-4"><img src="https://i.etsystatic.com/39001619/r/il/4f16ab/4681653649/il_fullxfull.4681653649_5n89.jpg" alt="Ejemplo" class="img-fluid rounded shadow"></div>
+                <div class="col-md-4 mb-4"><img src="https://nanatomedia.com/wp-content/uploads/2022/10/Nanato-Media-Instagram-feed-1024x744.jpg" alt="Ejemplo" class="img-fluid rounded shadow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre mí y Contacto (mantenidos) -->
+    <section id="sobre" class="section">
+        <div class="container"> <!-- ... contenido sobre ti ... --> </div>
+    </section>
+
+    <section id="contacto" class="section bg-light">
+        <div class="container"> <!-- ... formulario de contacto ... --> </div>
+    </section>
+
+    <!-- Modal del Carrito -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart"></i> Mi Carrito</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cartItems">
+                    <p class="text-muted">Tu carrito está vacío.</p>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <h5>Total: <span id="cartTotal">$0</span></h5>
+                    <button type="button" class="btn btn-primary" id="checkoutBtn" disabled>Finalizar compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 StefanoEC - Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sistema de carrito simple
+        let cart = JSON.parse(localStorage.getItem('stefanoCart') || '[]');
+        
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            
+            const itemsContainer = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-muted">Tu carrito está vacío.</p>';
+                totalElement.textContent = '$0';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                html += `
+                    <div class="cart-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${item.qty} x $${item.price}</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary me-2" onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="btn btn-sm btn-outline-secondary ms-2" onclick="changeQty(${index}, 1)">+</button>
+                            <button class="btn btn-sm btn-danger ms-3" onclick="removeItem(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`;
+            });
+            
+            itemsContainer.innerHTML = html;
+            totalElement.textContent = '$' + total;
+            checkoutBtn.disabled = false;
+        }
+        
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) removeItem(index);
+            else saveAndUpdate();
+        }
+        
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveAndUpdate();
+        }
+        
+        function saveAndUpdate() {
+            localStorage.setItem('stefanoCart', JSON.stringify(cart));
+            updateCart();
+        }
+        
+        // Añadir al carrito
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.name;
+                const price = parseInt(btn.dataset.price);
+                
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                saveAndUpdate();
+                alert(`${name} añadido al carrito`);
+            });
+        });
+        
+        // Finalizar compra
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const items = cart.map(item => `${item.qty}x ${item.name} ($${item.price} c/u)`).join('\n');
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const message = `¡Hola StefanoEC!\n\nQuiero contratar:\n${items}\n\nTotal: $${total}\n\nGracias!`;
+            const encoded = encodeURIComponent(message);
+            window.location.href = `https://wa.me/TU_NUMERO?text=${encoded}`; // Cambia TU_NUMERO por tu WhatsApp
+            // O abre email: mailto:tucorreo@gmail.com?subject=Pedido&body=${encoded}
+        });
+        
+        // Inicializar
+        updateCart();
+    </script>
+</body>
+</html>
